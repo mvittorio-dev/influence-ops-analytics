@@ -61,11 +61,11 @@ coordinated_communities(G)
 
 ## References
 
-- Pacheco, D. et al. (2021). Uncovering coordinated networks on social media: methods and case studies. *ICWSM*.
-- Giglietto, F. et al. (2020). It takes a village to manipulate the media: coordinated link sharing behavior. *Information, Communication & Society*, 23(6).
-- Cresci, S. (2020). A decade of social bot detection. *Communications of the ACM*, 63(10).
-- NATO StratCom COE (2023). *Virtual Manipulation Brief*.
-- EEAS (2024). *2nd Report on Foreign Information Manipulation and Interference Threats*.
+- Pacheco, D., Hui, P.-M., Torres-Lugo, C., Truong, B. T., Flammini, A., & Menczer, F. (2021). Uncovering coordinated networks on social media: Methods and case studies. In *Proceedings of the International AAAI Conference on Web and Social Media (ICWSM)*, 15, 455–466. https://doi.org/10.1609/icwsm.v15i1.18075
+- Giglietto, F., Righetti, N., Rossi, L., & Marino, G. (2020). It takes a village to manipulate the media: Coordinated link sharing behavior during 2018 and 2019 Italian elections. *Information, Communication & Society*, 23(6), 867–891. https://doi.org/10.1080/1369118X.2020.1739732
+- Cresci, S. (2020). A decade of social bot detection. *Communications of the ACM*, 63(10), 72–83.
+- Fredheim, R. (2023). *Virtual Manipulation Brief 2023/1: Generative AI and its implications for social media analysis*. NATO Strategic Communications Centre of Excellence.
+- European External Action Service (2024, January). *2nd EEAS Report on Foreign Information Manipulation and Interference Threats: A Framework for Networked Defence*.
 
 ## Citation and license
 
