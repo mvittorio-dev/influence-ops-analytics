@@ -1,0 +1,75 @@
+# influence-ops-analytics
+
+**Detect propaganda narratives and coordinated inauthentic behaviour in social-media data, with a ready-to-use X/Twitter API v2 module. The detectors are behaviour-based: they measure *how* content spreads rather than judging *what* it says.**
+
+![CI](https://github.com/micvittorio-unh/influence-ops-analytics/actions/workflows/ci.yml/badge.svg)
+![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)
+
+![demo](docs/figures/influence_ops.png)
+
+## Why this matters
+
+State and non-state influence operations use networks of accounts to make fringe narratives look popular. They post near-identical text, push the same links and hashtags within seconds of each other, and run fresh or automated accounts. NATO StratCom COE, the EU's EEAS (FIMI reports), platform trust-and-safety teams, newsrooms and researchers all need **transparent, reproducible** detection. Detection that relies on judging content is slow and contested. Detection based on **coordination** is faster, more neutral and easier to defend.
+
+## Pipeline
+
+| Step | Function | Signal |
+|---|---|---|
+| 1. Copypasta | `near_duplicates` | Character n-gram TF-IDF cosine, robust to small edits, typos and emoji padding |
+| 2. Narratives | `fit_narratives`, `narrative_bursts` | NMF topics with interpretable top terms; robust z-score bursts per narrative |
+| 3. Coordination | `cosharing_network`, `coordinated_communities` | Accounts sharing the same item (URL, hashtag, text cluster) within *Δt* seconds, **repeatedly** (CooRnet logic) |
+| 4. Accounts | `account_features`, `redflag_score`, `automation_score` | Account age, follow ratio, handle entropy, default image, posting regularity, night share |
+| X / Twitter | `parse_x_v2` | Flattens API v2 search responses (tweets + users + referenced tweets) into `posts` and `accounts` tables |
+
+## Demo results (synthetic corpus, 30 seeded campaign accounts among 300 organic users)
+
+```
+Near-duplicate clusters with ≥10 posts: 4 covering 298 posts (precision 0.97)
+Largest coordinated community: 30 accounts; precision 1.00, recall 1.00
+IsolationForest score: 14/30 campaign accounts in the top 30
+Red-flag score:        30/30 campaign accounts in the top 30
+```
+
+The anomaly detector does worse than simple, explainable red flags here. A large, homogeneous campaign *masks* itself from isolation-based methods. Knowing this limitation matters.
+
+## Quick start
+
+```bash
+pip install -e ".[dev]"
+python examples/demo.py
+```
+
+```python
+from infoops import parse_x_v2, cosharing_network, coordinated_communities
+posts, accounts = parse_x_v2(api_pages)
+posts["tag"] = posts.hashtags.str[0]
+G = cosharing_network(posts, "tag", window_s=60, min_weight=3)
+coordinated_communities(G)
+```
+
+## Data sources
+
+- **X API v2** (paid tiers) or research-access programmes. Under the EU **Digital Services Act Art. 40**, vetted researchers can request platform data.
+- **Meta Content Library**, **Telegram** public channels (e.g. via Telethon), **Bluesky** firehose (open)
+- Reference datasets: X/Twitter Transparency Center state-linked operations archives, TwiBot-22, and EUvsDisinfo for labelled narratives
+
+## Responsible use
+
+- Coordination is **not** proof of inauthenticity. Activists, fan groups and newsrooms also coordinate. Every flagged group needs human review and context.
+- Work with **aggregated** results. Do not publish personal data, and follow platform terms and data-protection law (GDPR and others).
+- The synthetic narratives are fictional ("Country X", "Project Y") and exist only for testing.
+
+## References
+
+- Pacheco, D. et al. (2021). Uncovering coordinated networks on social media: methods and case studies. *ICWSM*.
+- Giglietto, F. et al. (2020). It takes a village to manipulate the media: coordinated link sharing behavior. *Information, Communication & Society*, 23(6).
+- Cresci, S. (2020). A decade of social bot detection. *Communications of the ACM*, 63(10).
+- NATO StratCom COE (2023). *Virtual Manipulation Brief*.
+- EEAS (2024). *2nd Report on Foreign Information Manipulation and Interference Threats*.
+
+## Citation and license
+
+See [`CITATION.cff`](CITATION.cff). MIT-licensed.
+
+---
+Developed by **Michele Vittorio**, Center for Analytics, University of New Haven.
