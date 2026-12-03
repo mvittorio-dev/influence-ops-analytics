@@ -27,7 +27,7 @@ geo = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/micvittorio-unh/influence-ops-analytics"
+Homepage = "https://github.com/mvittorio-dev/influence-ops-analytics"
 
 [tool.setuptools.packages.find]
 where = ["src"]

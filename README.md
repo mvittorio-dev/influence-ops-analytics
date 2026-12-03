@@ -2,7 +2,7 @@
 
 **Detect propaganda narratives and coordinated inauthentic behaviour in social-media data, with a ready-to-use X/Twitter API v2 module. The detectors are behaviour-based: they measure *how* content spreads rather than judging *what* it says.**
 
-![CI](https://github.com/micvittorio-unh/influence-ops-analytics/actions/workflows/ci.yml/badge.svg)
+![CI](https://github.com/mvittorio-dev/influence-ops-analytics/actions/workflows/ci.yml/badge.svg)
 ![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)
 
 ![demo](docs/figures/influence_ops.png)
@@ -72,4 +72,4 @@ coordinated_communities(G)
 See [`CITATION.cff`](CITATION.cff). MIT-licensed.
 
 ---
-Developed by **Michele Vittorio**, Center for Analytics, University of New Haven.
+Developed by **Michele Vittorio**.
