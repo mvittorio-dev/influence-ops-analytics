@@ -65,7 +65,7 @@ coordinated_communities(G)
   The general co-behaviour network method implemented in `coordination.py` (shared hashtags, URLs, images or timing).
 - Giglietto, F., Righetti, N., Rossi, L., & Marino, G. (2020). It takes a village to manipulate the media: Coordinated link sharing behavior during 2018 and 2019 Italian elections. *Information, Communication & Society*, 23(6), 867–891. https://doi.org/10.1080/1369118X.2020.1739732
   Coordinated link-sharing detection; the URL co-sharing case of `cosharing_network`.
-- Cresci, S. (2020). A decade of social bot detection. *Communications of the ACM*, 63(10), 72–83.
+- Cresci, S. (2020). A decade of social bot detection. *Communications of the ACM*, 63(10), 72–83. https://doi.org/10.1145/3409116
   Background: explains why single-account bot detection falls short and group-based coordination detection, the approach here, is needed.
 - Fredheim, R. (2023). *Virtual Manipulation Brief 2023/1: Generative AI and its implications for social media analysis*. NATO Strategic Communications Centre of Excellence.
   Policy context: NATO StratCom COE monitoring of automated Russian-language messaging about NATO.
