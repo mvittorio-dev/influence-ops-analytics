@@ -59,6 +59,10 @@ coordinated_communities(G)
 - Work with aggregated results. Do not publish personal data, and follow platform terms and data-protection law (GDPR and others).
 - The synthetic narratives are fictional ("Country X", "Project Y") and exist only for testing.
 
+## Learning with this repo
+
+If you are studying information operations, this repo doubles as a course module: narrative clustering, co-sharing networks, and the hard part, avoiding false accusations. The questions and exercises are in [LEARNING.md](LEARNING.md), with answer sketches you can open after trying them. Corrections and better answers are welcome.
+
 ## References
 
 - Pacheco, D., Hui, P.-M., Torres-Lugo, C., Truong, B. T., Flammini, A., & Menczer, F. (2021). Uncovering coordinated networks on social media: Methods and case studies. In *Proceedings of the International AAAI Conference on Web and Social Media (ICWSM)*, 15, 455–466. https://doi.org/10.1609/icwsm.v15i1.18075
